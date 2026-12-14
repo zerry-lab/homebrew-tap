@@ -1,6 +1,6 @@
 cask "agent-deck" do
-  version "0.8.25"
-  sha256 "a382fccfd8293426e4d50eb3c9fc345b815bad4e6c861734d3ca129225f6b9da"
+  version "0.8.26"
+  sha256 "9c5b7556d01aee1511f2045495f27a615d8ebfdfc37876a8d9cb7201d6bf23e4"
 
   url "https://github.com/zerry-lab/agent-deck-releases/releases/download/v#{version}/Agent_Deck_#{version}_aarch64.zip"
   name "Agent Deck"
