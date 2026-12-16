@@ -1,6 +1,6 @@
 cask "dockpeek" do
-  version "1.5.27"
-  sha256 "30bbc2e72641ed5ffb0965cba72e58bc91c49cf9ce38712f9e1aad05396590af"
+  version "1.5.28"
+  sha256 "70f4864a5953098d8ee95d08c71291ef8f9b096e596f6b3791958ff07d4354af"
 
   url "https://github.com/ongjin/dockpeek/releases/download/v#{version}/DockPeek.zip"
   name "DockPeek"
