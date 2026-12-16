@@ -1,6 +1,6 @@
 cask "dockpeek" do
-  version "1.5.26"
-  sha256 "deb0e84744c9422b33fcebb45c6d02cd22e4b2119963e27d8dfb1e51fb5d4896"
+  version "1.5.27"
+  sha256 "30bbc2e72641ed5ffb0965cba72e58bc91c49cf9ce38712f9e1aad05396590af"
 
   url "https://github.com/ongjin/dockpeek/releases/download/v#{version}/DockPeek.zip"
   name "DockPeek"
@@ -16,9 +16,8 @@ cask "dockpeek" do
 
   app "DockPeek.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DockPeek.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/DockPeek.app"]
   end
 
   uninstall quit: "com.dockpeek.app"
