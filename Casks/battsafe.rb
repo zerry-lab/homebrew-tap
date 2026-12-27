@@ -12,13 +12,14 @@ cask "battsafe" do
 
   app "BattSafe.app"
 
-  postflight do
-    system_command "/bin/chmod",
-                   args: ["+x", "#{appdir}/BattSafe.app/Contents/MacOS/BattSafeHelper"],
-                   sudo: false
+  postflight_steps do
+    run "/bin/chmod",
+        args: ["+x", "{{appdir}}/BattSafe.app/Contents/MacOS/BattSafeHelper"],
+        sudo: false
   end
 
   uninstall launchctl: "com.cyj.battsafe.helper",
+            quit:      "com.cyj.battsafe",
             delete:    [
               "/Library/PrivilegedHelperTools/com.cyj.battsafe.helper",
               "/Library/PrivilegedHelperTools/com.cyj.battsafe.helper.client-requirement",
@@ -32,16 +33,11 @@ cask "battsafe" do
   ]
 
   caveats <<~EOS
-    BattSafe requires a privileged helper to control charging via SMC.
-    On first launch, you will be prompted to install the helper tool.
-    After each update, BattSafe asks for your password once to register
-    the new version with the helper.
+    Open BattSafe after installation or reinstallation. Approve the
+    administrator prompt to register the helper for charge control.
 
-    The helper requires root privileges to read/write SMC keys.
-    You may need to grant accessibility permissions in:
-      System Settings > Privacy & Security
-
-    If macOS blocks the app (Gatekeeper), reinstall with:
-      brew reinstall --cask --no-quarantine battsafe
+    If macOS cannot verify BattSafe, check the download source first.
+    If you trust this copy, try opening it, then choose Open Anyway
+    in System Settings > Privacy & Security.
   EOS
 end
