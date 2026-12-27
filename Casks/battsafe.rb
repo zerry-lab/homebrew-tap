@@ -1,8 +1,8 @@
 cask "battsafe" do
-  version "2.0.4"
-  sha256 "d74ef8d249005eebf4e5ec78d55c291ea6027832500622a22ecd103c597822d4"
+  version "2.0.5"
+  sha256 "0f1020f6f00bfd5583e63dfb539a562c57388144e3ce35d5cea58d4d899d3718"
 
-  url "https://github.com/zerry-lab/battsafe-releases/releases/download/v2.0.4/BattSafe.zip"
+  url "https://github.com/zerry-lab/battsafe-releases/releases/download/v2.0.5/BattSafe.zip"
   name "BattSafe"
   desc "Battery charge limit manager for Apple Silicon Macs"
   homepage "https://github.com/zerry-lab/battsafe-releases"
